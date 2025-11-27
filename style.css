@@ -1,0 +1,141 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+:root{
+    /* background colors; */
+    --bg-primary: #0c0c0c;
+    --bg-fill: #d5d0d0;
+    --bg-food: #ffc400;
+
+    /* text primary colors */
+    --text-primary: #f0f0f0;
+
+    /* spacing variables */
+    --spacing-xs:4px ;
+    --spacing-sm:8px ;
+    --spacing-md:16px ;
+    --spacing-lg:24px ;
+    --spacing-xl:32px ;
+    --spacing-2xl:40px ;
+    --spacing-3xl:48px ;
+
+    /* borders colors */
+    --border-primary: #333333;
+
+    /* borders Radius */
+    --border-radius-xs:4px ;
+    --border-radius-sm:8px ;
+    --border-radius-md:12px ;
+    --border-radius-lg:16px ;
+    --border-radius-xl:20px ;
+    --border-radius-2xl:24px ;
+
+
+}
+
+html{
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+main,section{
+    height: 100%;
+    width: 100%;
+}
+
+.btn{
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    background-color: var(--bg-fill);
+    transition: all 0.3s ease;
+}
+
+.btn:hover{
+    transform: scale(1.1);
+}
+
+section{
+    padding: var(--spacing-2xl);
+    display: flex;
+    flex-direction: column;
+     min-height: 100vh;
+    gap: var(--spacing-lg);
+}
+
+
+section .infos{
+    display: flex;
+    justify-content: space-between;
+}
+
+.info{
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+}
+
+
+.board{
+    border: 1px solid var(--border-primary);
+    flex-grow: 1;
+    display:grid ;
+    grid-template-columns: repeat(auto-fill,minmax(30px,1fr));
+    grid-template-rows: repeat(auto-fill,minmax(30px,1fr));
+}
+
+
+.block{
+    /* width:30px ;
+    height:30px ; */
+    border: 1px solid var(--border-primary);
+    border-radius: 50px;
+}
+
+.fill{
+    background-color: var(--bg-fill);
+}
+
+/* .food{
+    background-color: var(--bg-food);
+} */
+
+.food::before {
+  content: '🍗'; 
+  font-size: 20px; 
+  display: block;
+  text-align: center;
+}
+
+.modal{
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    background-color: #3b3939a0;
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .start-game, .modal .game-over{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.modal .game-over {
+    display: none;
+}
